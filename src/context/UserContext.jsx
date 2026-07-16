@@ -6,16 +6,13 @@ export function UserContextProvider({children}){
 
     const [data, setData] = useState({ name: "", mail: "" });
 
-    const registerName = (str) => {
-        setData((prev) => ({ ...prev, name: str }));
+    const updateData = (key, value) => {
+    setData((prev) => ({ ...prev, [key]: value }));
     };
 
-    const registerMail = (str) => {
-        setData((prev) => ({ ...prev, mail: str }));
-    };
 
     return (
-        <UserContext.Provider value={{data , registerName, registerMail}}>
+        <UserContext.Provider value={{data , updateData}}>
             {children}
         </UserContext.Provider>
     )

@@ -4,19 +4,15 @@ import { UserContext } from "../context/UserContext";
 
 export default function Register(){
 
-    const [info1, setInfo1] = useState('');
-    const [info2, setInfo2] = useState('');
+    
+    const [info, setInfo] = useState({name:"" , mail:""});
 
-    const { data, registerName, registerMail } = useContext(UserContext);
+    const { data, updateData } = useContext(UserContext);
 
     const handleSubmit = (e) => {
-    e.preventDefault(); 
-
-    registerName(info1); 
-    registerMail(info2); 
-
-    
-
+        e.preventDefault(); 
+        updateData("name", info.name); 
+        updateData("mail", info.mail); 
     };
 
 
@@ -24,11 +20,11 @@ export default function Register(){
     <form onSubmit={handleSubmit}>
         <div>
         <label htmlFor="">Full Name </label>
-        <input type="text" onChange={(e) => setInfo1(e.target.value)} />
+        <input type="text" onChange={(e) => setInfo({...info, name: e.target.value})} />
         </div>
         <div>
         <label htmlFor="">Email Address </label>
-        <input type="text" onChange={(e) => setInfo2(e.target.value)} />
+        <input type="text" onChange={(e) => setInfo({...info, mail: e.target.value})} />
         </div>
         <button type="submit">Register</button>
         
